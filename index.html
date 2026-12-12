@@ -77,7 +77,7 @@ section .desc{font-size:12px;color:#8A93A6;margin-bottom:16px}
   <div class="hero">
     <img id="av" alt="文案定制工作室">
     <h1>文案定制工作室</h1>
-    <div class="tag">AI 客服搭建 · 文案代做 · 24 小时交付</div>
+    <div class="tag">AI 客服搭建 · 24 小时交付</div>
     <div class="chips"><span>⚡ 24h 交付</span><span>🛡 闲鱼担保交易</span><span>👁 免费看演示</span><span>🔧 含修改调试</span></div>
   </div>
 
@@ -100,7 +100,7 @@ section .desc{font-size:12px;color:#8A93A6;margin-bottom:16px}
       <div class="price">¥899 <small>5-7 天交付</small></div>
       <ul><li>按业务流程定制多步骤智能体</li><li>支持对接表格 / 订单系统</li><li>3 个月维护 + 优先响应</li></ul>
     </div>
-    <div class="desc" style="margin:10px 0 0">另有：简历优化 ¥29 起 · PPT 代做 ¥29 起 · 小红书笔记 ¥9.9 起</div>
+    <div class="desc" style="margin:10px 0 0">支持挂闲鱼商品详情 / 小红书主页 / 公众号菜单，一个链接全平台通用</div>
   </section>
 
   <section>
@@ -175,13 +175,6 @@ const KB = {
     {q:"能营业吗？",a:"支持设置营业时间，非营业时段自动回复告知。"},
     {q:"能收集客户信息吗？",a:"标准版含预约登记+客户留资闭环；体验版仅问答。"},
     {q:"数据存在哪？",a:"对话记录在 EdgeOne Makers 平台，不落地到本地。"},
-    {q:"简历优化怎么做？",a:"发我现有简历和目标岗位，按 JD 关键词优化，交付 PDF+可编辑 Word。"},
-    {q:"PPT代做多少页？",a:"10 页以内 ¥29 起，11-20 页 ¥49，21-30 页 ¥79，具体私聊报价。"},
-    {q:"小红书笔记多少钱？",a:"笔记 ¥9.9 起，口播脚本 ¥9.9 起，公众号 ¥59 起，包月 ¥299。"},
-    {q:"出稿多久？",a:"24 小时内出初稿，急单提前说。"},
-    {q:"包修改吗？",a:"含 2 次免费修改，改到满意为止。"},
-    {q:"交付什么格式？",a:"简历 PDF+Word；PPT 源文件；文案 TXT/Word。"},
-    {q:"能加急吗？",a:"可以，加急当天出稿，具体加急费私聊。"},
     {q:"接受什么付款？",a:"闲鱼平台下单，走平台担保。"},
     {q:"怎么联系？",a:"闲鱼私信「文案定制工作室」，看到就回。"},
     {q:"店主多久回复？",a:"我在 9:00-22:00 在线，转人工后通常 1 小时内回复。"}
@@ -221,7 +214,7 @@ const quick=document.getElementById('quick');
 /* 面板开关 */
 const app=document.getElementById('app');
 function openChat(){app.classList.add('show');if(!chat.dataset.hi){chat.dataset.hi=1;
-  addMsg('你好～我是文案定制工作室的 AI 客服。想了解 AI 客服搭建、简历优化还是文案代做？点下面的快捷问题，或直接输入。','bot');}}
+  addMsg('你好～我是文案定制工作室的 AI 客服，专营 AI 客服智能体搭建。想了解价格、交付内容还是部署方式？点下面的快捷问题，或直接输入。','bot');}}
 function closeChat(){app.classList.remove('show')}
 document.getElementById('openChat').onclick=openChat;
 document.getElementById('closeChat').onclick=closeChat;
