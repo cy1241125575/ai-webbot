@@ -107,7 +107,7 @@ section .desc{font-size:12px;color:#8A93A6;margin-bottom:16px}
       <ul><li>按业务流程定制多步骤智能体</li><li>支持对接表格 / 订单系统</li><li>3 个月维护 + 优先响应</li></ul>
       <button class="buy" data-tier="深度定制（¥899）">立即下单 · 定制 ¥899</button>
     </div>
-    <div class="desc" style="margin:10px 0 0">支持挂闲鱼商品详情 / 小红书主页 / 公众号菜单，一个链接全平台通用</div>
+    <div class="desc" style="margin:10px 0 0">支持挂闲鱼 / 小红书 / 抖音 / 淘宝店铺描述与公众号菜单，一个链接全平台通用</div>
   </section>
 
   <section>
@@ -183,6 +183,12 @@ const KB = {
     {q:"能收集客户信息吗？",a:"标准版含预约登记+客户留资闭环；体验版仅问答。"},
     {q:"数据存在哪？",a:"对话记录在 EdgeOne Makers 平台，不落地到本地。"},
     {q:"接受什么付款？",a:"闲鱼平台下单，走平台担保。"},
+    {q:"小红书店铺能用吗",a:"能。交付的是网页客服链接：挂在小红书主页简介或置顶评论，粉丝点开直接问，常见问题秒回。评论区自动回复需要平台接口，标准版可评估方案。"},
+    {q:"抖音店铺能用吗",a:"能。链接可挂抖音主页简介或视频置顶评论，承接粉丝咨询。抖音小店 IM 官方接口不对个人开放，先用网页客服承接，标准版可评估接入方案。"},
+    {q:"淘宝店铺能用吗",a:"淘宝旺旺官方不开放第三方接入。推荐做法：客服链接放店铺首页或商品描述，客户点开咨询。淘宝/小红书/抖音三个平台可以共用同一个链接和同一套知识库。"},
+    {q:"标准版和体验版有什么区别",a:"体验版 ¥99：30条FAQ+网页链接+1轮调试，24小时交付。标准版 ¥299：100条知识库+客户留资+3套话术+1个月答疑+远程指导。核心区别是知识库规模、留资闭环和服务时长。"},
+    {q:"以后想改话术怎么办",a:"体验版含1轮调试；标准版1个月内免费改；定制版3个月维护。之后可按次付费更新知识库，把新问题发我即可。"},
+    {q:"拍了多久能用",a:"拍下后私信发常见问题（10-30条），当天出配置，体验版24小时内上线。急单提前说。"},
     {q:"怎么联系？",a:"闲鱼私信「AI 智能体客服搭建」，看到就回。"},
     {q:"店主多久回复？",a:"我在 9:00-22:00 在线，转人工后通常 1 小时内回复。"}
   ].map(x=>[x.q,x.a])
@@ -195,6 +201,7 @@ function addMsg(text,type){const d=document.createElement('div');d.className='ms
   d.appendChild(av);d.appendChild(b);chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
 
 function answer(q){
+  if(/^(你好|您好|在吗|在不在|哈喽|哈罗|hi|hello)/i.test(q.trim())){addMsg('在的～想了解价格、支持的平台（小红书/抖音/淘宝）还是交付流程？点下面的快捷问题或直接输入。','bot');return;}
   if(KB.transfer_keywords.some(k=>q.includes(k))){addMsg(KB.fallback,'transfer');return;}
   let best=null,score=0;
   for(const item of KB.faq){const k=item.q||item[0],v=item.a||item[1];
